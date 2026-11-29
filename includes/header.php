@@ -62,7 +62,12 @@ function nav_link($file, $label)
                     nav_link('register.php', 'Register');
                 }
                 ?>
-            </ul>
+                        </ul>
+
+            <button id="themeToggle" class="btn btn-outline-light ms-3">
+                🌙 Dark Mode
+            </button>
+
         </div>
     </div>
 </nav>
