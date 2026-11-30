@@ -51,5 +51,6 @@ function e($text) {
     return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
 }
 
-// No closing "?>" tag: leaving it out means no stray spaces or empty lines
-// after it can be sent to the browser by accident.
+// No closing PHP tag at the end: leaving it out means no stray spaces or
+// empty lines after it can be sent to the browser by accident.
+// (Never write the closing tag inside a comment either: PHP still obeys it.)
