@@ -5,11 +5,11 @@
 
 | Member | Name | Student ID | Part |
 |--------|------|-----------|------|
-| Member 1 | _(name)_ | _(id)_ | Database + shared layout + admin dashboard |
-| Member 2 | _(name)_ | _(id)_ | Accounts & sessions (register, login, logout, profile) |
-| Member 3 | _(name)_ | _(id)_ | Patient pages (book + my appointments) |
-| Member 4 | _(name)_ | _(id)_ | Doctor page + departments |
-| Member 5 | _(name)_ | _(id)_ | Admin: manage doctors + patients |
+| Member 1 | Osama | Database + shared layout + admin dashboard |
+| Member 2 | Ali | Accounts & sessions (register, login, logout, profile) |
+| Member 3 | Peter | Patient pages (book + my appointments) |
+| Member 4 | Nuri | Doctor page + departments |
+| Member 5 | ElTayeb | Admin: manage doctors + patients |
 
 ---
 
