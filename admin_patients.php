@@ -1,13 +1,13 @@
-
 <?php
 
 require_once 'includes/db.php';
 require_once 'includes/auth.php';
+require_once 'includes/language.php';
 
 // Only admins can access this page
 require_login('admin');
 
-$page_title = 'Patients';
+$page_title = t('patients');
 
 $search = trim($_GET['search'] ?? '');
 
@@ -15,7 +15,6 @@ $search = trim($_GET['search'] ?? '');
 if (!isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
-
 
 // Handle patient deletion
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
@@ -28,15 +27,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
         !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
     ) {
 
-        set_flash('Invalid request. Please try again.');
+        set_flash(t('invalid_request'));
 
     } elseif (!$patient_id || $patient_id <= 0) {
 
-        set_flash('Invalid patient ID.');
+        set_flash(t('invalid_patient_id'));
 
     } else {
 
-        // Delete only patients, not doctors or admins
+        // Delete only patients
         $stmt = $conn->prepare(
             "DELETE FROM users WHERE id = ? AND role = 'patient'"
         );
@@ -46,14 +45,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
         if ($stmt->execute()) {
 
             if ($stmt->affected_rows > 0) {
-                set_flash('Patient deleted successfully.');
+                set_flash(t('patient_deleted'));
             } else {
-                set_flash('Patient not found.');
+                set_flash(t('patient_not_found'));
             }
 
         } else {
 
-            set_flash('Could not delete patient. Please try again.');
+            set_flash(t('patient_delete_failed'));
         }
 
         $stmt->close();
@@ -67,7 +66,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
 
     exit;
 }
-
 
 // Get patients from database
 if ($search !== '') {
@@ -143,7 +141,6 @@ if ($search !== '') {
     );
 }
 
-
 // Load shared header
 require 'includes/header.php';
 
@@ -151,7 +148,7 @@ require 'includes/header.php';
 
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
 
-    <h2 class="mb-0">Patients</h2>
+    <h2 class="mb-0"><?= e(t('patients')) ?></h2>
 
     <form method="GET" action="admin_patients.php" class="d-flex gap-2">
 
@@ -159,18 +156,18 @@ require 'includes/header.php';
             class="form-control"
             type="search"
             name="search"
-            placeholder="Search name or email"
+            placeholder="<?= e(t('search_name_email')) ?>"
             value="<?= e($search) ?>"
         >
 
         <button class="btn btn-outline-primary" type="submit">
-            Search
+            <?= e(t('search')) ?>
         </button>
 
         <?php if ($search !== ''): ?>
 
             <a class="btn btn-outline-secondary" href="admin_patients.php">
-                Clear
+                <?= e(t('clear')) ?>
             </a>
 
         <?php endif; ?>
@@ -179,9 +176,7 @@ require 'includes/header.php';
 
 </div>
 
-
 <?php show_flash(); ?>
-
 
 <div class="table-responsive">
 
@@ -190,14 +185,14 @@ require 'includes/header.php';
         <thead class="table-dark">
 
             <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Gender</th>
-                <th>Date of birth</th>
-                <th>Appointments</th>
-                <th>Joined</th>
-                <th>Action</th>
+                <th><?= e(t('name')) ?></th>
+                <th><?= e(t('email')) ?></th>
+                <th><?= e(t('phone')) ?></th>
+                <th><?= e(t('gender')) ?></th>
+                <th><?= e(t('date_of_birth')) ?></th>
+                <th><?= e(t('appointments')) ?></th>
+                <th><?= e(t('joined')) ?></th>
+                <th><?= e(t('action')) ?></th>
             </tr>
 
         </thead>
@@ -217,7 +212,7 @@ require 'includes/header.php';
                         <td><?= e($patient['phone']) ?></td>
 
                         <td>
-                            <?= e(ucfirst($patient['gender'] ?? '')) ?>
+                            <?= e(t($patient['gender'] ?? '')) ?>
                         </td>
 
                         <td>
@@ -238,7 +233,7 @@ require 'includes/header.php';
                                 method="POST"
                                 action="admin_patients.php<?= $search !== '' ? '?search=' . urlencode($search) : '' ?>"
                                 class="d-inline"
-                                onsubmit="return confirm('Delete this patient? Their appointments will also be deleted.');"
+                                onsubmit="return confirm(<?= htmlspecialchars(json_encode(t('delete_patient_confirmation')), ENT_QUOTES, 'UTF-8') ?>);"
                             >
 
                                 <input
@@ -253,11 +248,8 @@ require 'includes/header.php';
                                     value="<?= e($_SESSION['csrf_token']) ?>"
                                 >
 
-                                <button
-                                    class="btn btn-sm btn-danger"
-                                    type="submit"
-                                >
-                                    Delete
+                                <button class="btn btn-sm btn-danger" type="submit">
+                                    <?= e(t('delete')) ?>
                                 </button>
 
                             </form>
@@ -272,7 +264,7 @@ require 'includes/header.php';
 
                 <tr>
                     <td colspan="8" class="text-center text-muted">
-                        No patients found.
+                        <?= e(t('no_patients_found')) ?>
                     </td>
                 </tr>
 
@@ -283,6 +275,5 @@ require 'includes/header.php';
     </table>
 
 </div>
-
 
 <?php require 'includes/footer.php'; ?>
