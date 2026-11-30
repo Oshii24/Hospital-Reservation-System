@@ -3,10 +3,11 @@
 // Connect to database and check login
 require_once 'includes/db.php';
 require_once 'includes/auth.php';
+require_once 'includes/language.php';
 
 require_login();
 
-$page_title = 'My Profile';
+$page_title = t('my_profile');
 
 $error = '';
 $success = '';
@@ -31,24 +32,24 @@ $stmt->close();
 // Check if the form was submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $full_name = trim($_POST['full_name']);
-    $phone = trim($_POST['phone']);
-    $new_password = $_POST['new_password'];
+    $full_name = trim($_POST['full_name'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $new_password = $_POST['new_password'] ?? '';
 
     // Validate name
     if (strlen($full_name) < 3) {
 
-        $error = 'Name must contain at least 3 characters.';
+        $error = t('profile_name_error');
 
     // Validate phone
     } elseif (!preg_match('/^[0-9]{8,15}$/', $phone)) {
 
-        $error = 'Phone must contain 8 to 15 digits.';
+        $error = t('profile_phone_error');
 
     // Validate new password if provided
     } elseif (!empty($new_password) && strlen($new_password) < 6) {
 
-        $error = 'New password must be at least 6 characters.';
+        $error = t('profile_password_error');
 
     } else {
 
@@ -98,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['full_name'] = $full_name;
 
             // Save success message
-            set_flash('Profile updated successfully!');
+            set_flash(t('profile_updated'));
 
             // Redirect to avoid submitting the form again
             header('Location: profile.php');
@@ -106,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } else {
 
-            $error = 'Something went wrong. Please try again.';
+            $error = t('profile_update_error');
         }
 
         $stmt->close();
@@ -118,32 +119,45 @@ require 'includes/header.php';
 ?>
 
 <div class="form-box">
+
     <div class="card shadow-sm">
+
         <div class="card-body p-4">
 
-            <h2 class="mb-1">My Profile</h2>
+            <h2 class="mb-1"><?= t('my_profile') ?></h2>
 
             <?php if (!empty($error)): ?>
+
                 <div class="alert alert-danger">
                     <?= e($error) ?>
                 </div>
+
             <?php endif; ?>
 
+
             <p class="text-muted">
-                Role:
+
+                <?= t('profile_role') ?>:
+
                 <span class="badge bg-info text-dark">
-                    <?= e($user['role']) ?>
+                    <?= t($user['role'] . '_role') ?>
                 </span>
 
-                &middot; Member since
+                &middot;
+
+                <?= t('member_since') ?>
+
                 <?= e(date('d M Y', strtotime($user['created_at']))) ?>
+
             </p>
+
 
             <form method="POST" action="profile.php">
 
                 <div class="mb-3">
+
                     <label class="form-label">
-                        Email (cannot be changed)
+                        <?= t('profile_email') ?>
                     </label>
 
                     <input
@@ -152,11 +166,14 @@ require 'includes/header.php';
                         value="<?= e($user['email']) ?>"
                         disabled
                     >
+
                 </div>
 
+
                 <div class="mb-3">
+
                     <label class="form-label" for="full_name">
-                        Full name
+                        <?= t('full_name') ?>
                     </label>
 
                     <input
@@ -168,11 +185,14 @@ require 'includes/header.php';
                         required
                         minlength="3"
                     >
+
                 </div>
 
+
                 <div class="mb-3">
+
                     <label class="form-label" for="phone">
-                        Phone
+                        <?= t('phone') ?>
                     </label>
 
                     <input
@@ -184,14 +204,20 @@ require 'includes/header.php';
                         required
                         pattern="[0-9]{8,15}"
                     >
+
                 </div>
 
+
                 <div class="mb-4">
+
                     <label class="form-label" for="new_password">
-                        New password
+
+                        <?= t('new_password') ?>
+
                         <small class="text-muted">
-                            (leave empty to keep the old one)
+                            (<?= t('leave_empty_password') ?>)
                         </small>
+
                     </label>
 
                     <input
@@ -201,16 +227,20 @@ require 'includes/header.php';
                         name="new_password"
                         minlength="6"
                     >
+
                 </div>
 
+
                 <button class="btn btn-primary w-100" type="submit">
-                    Save changes
+                    <?= t('save_changes') ?>
                 </button>
 
             </form>
 
         </div>
+
     </div>
+
 </div>
 
 <?php require 'includes/footer.php'; ?>

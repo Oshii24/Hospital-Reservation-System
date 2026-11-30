@@ -2,10 +2,11 @@
 
 require_once 'includes/db.php';
 require_once 'includes/auth.php';
+require_once 'includes/language.php';
 
 require_login('admin');
 
-$page_title = 'Doctors';
+$page_title = t('doctors');
 $error = '';
 
 
@@ -41,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             strlen($specialization) < 3 ||
             strlen($password) < 6
         ) {
-            $error = 'Please enter valid information in all fields.';
+            $error = t('valid_doctor_information');
         } else {
 
             // Check if email already exists
@@ -56,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($result->num_rows > 0) {
 
-                $error = 'This email is already registered.';
+                $error = t('email_already_registered');
 
             } else {
 
@@ -72,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($department->num_rows === 0) {
 
-                    $error = 'Please select a valid department.';
+                    $error = t('valid_department_error');
 
                 } else {
 
@@ -124,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         $conn->commit();
 
-                        set_flash('Doctor added successfully.');
+                        set_flash(t('doctor_added_successfully'));
 
                         header('Location: admin_doctors.php');
                         exit;
@@ -133,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         $conn->rollback();
 
-                        $error = 'Could not add doctor. Please try again.';
+                        $error = t('doctor_add_failed');
                     }
                 }
             }
@@ -166,9 +167,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
 
             if ($stmt->affected_rows > 0) {
-                set_flash('Doctor deleted successfully.');
+                set_flash(t('doctor_deleted_successfully'));
             } else {
-                set_flash('Doctor not found.');
+                set_flash(t('doctor_not_found'));
             }
 
             $stmt->close();
@@ -236,7 +237,7 @@ require 'includes/header.php';
 
 ?>
 
-<h2 class="mb-4">Doctors</h2>
+<h2 class="mb-4"><?= t('doctors') ?></h2>
 
 <?php if ($error !== ''): ?>
 
@@ -257,7 +258,7 @@ require 'includes/header.php';
 
             <div class="card-body">
 
-                <h5>Add a doctor</h5>
+                <h5><?= t('add_doctor') ?></h5>
 
                 <form method="POST" action="admin_doctors.php">
 
@@ -265,14 +266,14 @@ require 'includes/header.php';
 
                     <div class="mb-2">
 
-                        <label class="form-label">Full name</label>
+                        <label class="form-label"><?= t('full_name') ?></label>
 
                         <input
                             class="form-control"
                             name="full_name"
                             required
                             minlength="3"
-                            placeholder="Dr. ..."
+                            placeholder="<?= t('doctor_name_placeholder') ?>"
                         >
 
                     </div>
@@ -280,7 +281,7 @@ require 'includes/header.php';
 
                     <div class="mb-2">
 
-                        <label class="form-label">Email</label>
+                        <label class="form-label"><?= t('email') ?></label>
 
                         <input
                             class="form-control"
@@ -294,7 +295,7 @@ require 'includes/header.php';
 
                     <div class="mb-2">
 
-                        <label class="form-label">Phone</label>
+                        <label class="form-label"><?= t('phone') ?></label>
 
                         <input
                             class="form-control"
@@ -309,13 +310,13 @@ require 'includes/header.php';
 
                     <div class="mb-2">
 
-                        <label class="form-label">Gender</label>
+                        <label class="form-label"><?= t('gender') ?></label>
 
                         <select class="form-select" name="gender" required>
 
-                            <option value="">Choose...</option>
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
+                            <option value=""><?= t('choose') ?></option>
+                            <option value="male"><?= t('male') ?></option>
+                            <option value="female"><?= t('female') ?></option>
 
                         </select>
 
@@ -324,7 +325,7 @@ require 'includes/header.php';
 
                     <div class="mb-2">
 
-                        <label class="form-label">Department</label>
+                        <label class="form-label"><?= t('department') ?></label>
 
                         <select
                             class="form-select"
@@ -332,7 +333,7 @@ require 'includes/header.php';
                             required
                         >
 
-                            <option value="">Choose...</option>
+                            <option value=""><?= t('choose') ?></option>
 
                             <?php if ($departments): ?>
 
@@ -355,14 +356,14 @@ require 'includes/header.php';
 
                     <div class="mb-2">
 
-                        <label class="form-label">Specialization</label>
+                        <label class="form-label"><?= t('specialization') ?></label>
 
                         <input
                             class="form-control"
                             name="specialization"
                             required
                             minlength="3"
-                            placeholder="e.g. Cardiologist"
+                            placeholder="<?= t('specialization_placeholder') ?>"
                         >
 
                     </div>
@@ -370,7 +371,7 @@ require 'includes/header.php';
 
                     <div class="mb-3">
 
-                        <label class="form-label">Starting password</label>
+                        <label class="form-label"><?= t('starting_password') ?></label>
 
                         <input
                             class="form-control"
@@ -387,7 +388,7 @@ require 'includes/header.php';
                         class="btn btn-success w-100"
                         type="submit"
                     >
-                        Add doctor
+                        <?= t('add_doctor') ?>
                     </button>
 
                 </form>
@@ -410,11 +411,11 @@ require 'includes/header.php';
                 <thead class="table-dark">
 
                     <tr>
-                        <th>Name</th>
-                        <th>Department</th>
-                        <th>Contact</th>
-                        <th>Appointments</th>
-                        <th>Action</th>
+                        <th><?= t('name') ?></th>
+                        <th><?= t('department') ?></th>
+                        <th><?= t('contact') ?></th>
+                        <th><?= t('appointments') ?></th>
+                        <th><?= t('action') ?></th>
                     </tr>
 
                 </thead>
@@ -471,7 +472,7 @@ require 'includes/header.php';
                                     <form
                                         method="POST"
                                         action="admin_doctors.php"
-                                        onsubmit="return confirm('Are you sure you want to delete this doctor?');"
+                                        onsubmit="return confirm(<?= htmlspecialchars(json_encode(t('delete_doctor_confirmation')), ENT_QUOTES, 'UTF-8') ?>);"
                                     >
 
                                         <input
@@ -490,7 +491,7 @@ require 'includes/header.php';
                                             class="btn btn-sm btn-danger"
                                             type="submit"
                                         >
-                                            Delete
+                                            <?= t('delete') ?>
                                         </button>
 
                                     </form>
@@ -507,7 +508,7 @@ require 'includes/header.php';
 
                             <td colspan="5" class="text-center text-muted">
 
-                                No doctors found.
+                                <?= t('no_doctors_found') ?>
 
                             </td>
 
