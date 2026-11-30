@@ -201,6 +201,10 @@ return [
 'doctor_role' => 'طبيب',
 'patient_role' => 'مريض',
 
+// JavaScript bonus
+'delete_appointment_confirmation' => 'هل أنت متأكد أنك تريد حذف هذا الموعد؟',
+'passwords_match' => 'كلمتا المرور متطابقتان.',
+
 ];
 
 ?>

@@ -201,6 +201,10 @@ return [
 'doctor_role' => 'Doctor',
 'patient_role' => 'Patient',
 
+// JavaScript bonus
+'delete_appointment_confirmation' => 'Are you sure you want to delete this appointment?',
+'passwords_match' => 'Passwords match.',
+
 ];
 
 ?>

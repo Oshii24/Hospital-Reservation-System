@@ -233,7 +233,7 @@ require 'includes/header.php';
                                 method="POST"
                                 action="admin_patients.php<?= $search !== '' ? '?search=' . urlencode($search) : '' ?>"
                                 class="d-inline"
-                                onsubmit="return confirm(<?= htmlspecialchars(json_encode(t('delete_patient_confirmation')), ENT_QUOTES, 'UTF-8') ?>);"
+                                data-confirm="<?= htmlspecialchars(t('delete_patient_confirmation')) ?>"
                             >
 
                                 <input

@@ -183,7 +183,8 @@ require 'includes/header.php';
 
                         <td>
 
-                            <form method="POST" action="admin_dashboard.php" class="d-inline">
+                            <form method="POST" action="admin_dashboard.php" class="d-inline"
+                                  data-confirm="<?= htmlspecialchars(t('delete_appointment_confirmation')) ?>">
 
                                 <input
                                     type="hidden"

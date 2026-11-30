@@ -472,7 +472,7 @@ require 'includes/header.php';
                                     <form
                                         method="POST"
                                         action="admin_doctors.php"
-                                        onsubmit="return confirm(<?= htmlspecialchars(json_encode(t('delete_doctor_confirmation')), ENT_QUOTES, 'UTF-8') ?>);"
+                                        data-confirm="<?= htmlspecialchars(t('delete_doctor_confirmation')) ?>"
                                     >
 
                                         <input

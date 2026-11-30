@@ -195,6 +195,4 @@ require 'includes/header.php';
 
 <?php endif; ?>
 
-<script src="js/main.js"></script>
-
 <?php require 'includes/footer.php'; ?>

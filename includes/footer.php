@@ -10,6 +10,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- Our own JavaScript (bonus): confirm popups, password check, counter, fading messages -->
+<script src="js/main.js"></script>
+
 <script>
     const toggleButton = document.getElementById("themeToggle");
 

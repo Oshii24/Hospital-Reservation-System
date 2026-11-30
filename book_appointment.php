@@ -237,6 +237,9 @@ require 'includes/header.php';
                         maxlength="255"
                     ><?= e($reason) ?></textarea>
 
+                    <!-- Character counter, updated by js/main.js -->
+                    <div id="reasonCounter" class="form-text text-end"></div>
+
                 </div>
 
                 <button class="btn btn-success w-100" type="submit">

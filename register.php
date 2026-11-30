@@ -240,6 +240,11 @@ require 'includes/header.php';
                            id="confirm_password"
                            name="confirm_password"
                            required minlength="6">
+
+                    <!-- Filled in live by js/main.js while the user types -->
+                    <div id="passwordMatch" class="form-text"
+                         data-ok="<?= htmlspecialchars(t('passwords_match')) ?>"
+                         data-bad="<?= htmlspecialchars(t('passwords_mismatch')) ?>"></div>
                 </div>
 
                 <button class="btn btn-primary w-100" type="submit">
