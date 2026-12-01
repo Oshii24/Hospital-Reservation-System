@@ -51,7 +51,6 @@ function nav_link($file, $label)
           </li>';
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($language) ?>" dir="<?= $direction ?>">
 

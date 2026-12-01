@@ -210,7 +210,7 @@ $doctors = $conn->query(
 
     JOIN users u ON d.user_id = u.id
 
-    JOIN departments dep ON d.department_id = dep.id
+    LEFT JOIN departments dep ON d.department_id = dep.id   -- LEFT: keep doctors whose department was deleted
 
     LEFT JOIN appointments a ON a.doctor_id = d.id
 
@@ -443,7 +443,7 @@ require 'includes/header.php';
 
 
                                 <td>
-                                    <?= e($doctor['department_name']) ?>
+                                    <?= e($doctor['department_name'] ?? t('no_department')) ?>
                                 </td>
 
 

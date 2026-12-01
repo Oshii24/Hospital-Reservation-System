@@ -2,11 +2,11 @@
 // Admin dashboard
 
 require_once 'includes/db.php';
+require_once 'includes/auth.php';
 require_once 'includes/language.php';
 
-// TODO: Enable admin authentication when ready
-// require_once 'includes/auth.php';
-// require_login('admin');
+// Only logged-in admins may open this page
+require_login('admin');
 
 // Delete appointment
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
