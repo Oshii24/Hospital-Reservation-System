@@ -205,6 +205,22 @@ return [
 'delete_appointment_confirmation' => 'هل أنت متأكد أنك تريد حذف هذا الموعد؟',
 'passwords_match' => 'كلمتا المرور متطابقتان.',
 
+
+// Doctor dashboard and departments (Member 4)
+'no_doctor_profile' => 'لا يوجد ملف طبيب مرتبط بهذا الحساب. يرجى التواصل مع المسؤول.',
+'invalid_appointment' => 'موعد غير صالح.',
+'invalid_status' => 'حالة غير صالحة.',
+'notes_too_long' => 'يجب ألا تزيد الملاحظات عن 1000 حرف.',
+'appointment_updated' => 'تم تحديث الموعد.',
+'edit_department' => 'تعديل القسم',
+'no_departments' => 'لا توجد أقسام حتى الآن.',
+'department_name_length' => 'يجب أن يكون الاسم بين 2 و 100 حرف.',
+'department_description_length' => 'يجب ألا يزيد الوصف عن 500 حرف.',
+'department_name_exists' => 'يوجد قسم بهذا الاسم بالفعل.',
+'department_added' => 'تمت إضافة القسم.',
+'department_updated' => 'تم تحديث القسم.',
+'department_deleted' => 'تم حذف القسم.',
+'delete_department_confirmation' => 'هل تريد حذف هذا القسم؟ سيبقى أطباؤه بدون قسم.',
 ];
 
 ?>

@@ -205,6 +205,22 @@ return [
 'delete_appointment_confirmation' => 'Are you sure you want to delete this appointment?',
 'passwords_match' => 'Passwords match.',
 
+
+// Doctor dashboard and departments (Member 4)
+'no_doctor_profile' => 'No doctor profile is linked to this account. Please contact the admin.',
+'invalid_appointment' => 'Invalid appointment.',
+'invalid_status' => 'Invalid status.',
+'notes_too_long' => 'Notes must be 1000 characters or less.',
+'appointment_updated' => 'Appointment updated.',
+'edit_department' => 'Edit department',
+'no_departments' => 'No departments yet.',
+'department_name_length' => 'Name must be between 2 and 100 characters.',
+'department_description_length' => 'Description must be 500 characters or less.',
+'department_name_exists' => 'A department with this name already exists.',
+'department_added' => 'Department added.',
+'department_updated' => 'Department updated.',
+'department_deleted' => 'Department deleted.',
+'delete_department_confirmation' => 'Delete this department? Its doctors will stay, without a department.',
 ];
 
 ?>

@@ -1,6 +1,11 @@
-
 <?php
 // Home page
+require_once 'includes/db.php';
+require_once 'includes/auth.php';
+
+// Load every department for the cards below (SELECT)
+$departments = $conn->query('SELECT name, description FROM departments ORDER BY name');
+
 $page_title = 'Home';
 require 'includes/header.php';
 ?>
@@ -75,49 +80,23 @@ require 'includes/header.php';
 
 <div class="row g-4">
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card h-100 border-primary card-hover">
-            <div class="card-body">
-                <h5 class="card-title text-primary">
-                    <?= $language === 'ar' ? 'أمراض القلب' : 'Cardiology' ?>
-                </h5>
-                <p class="card-text"><?= $lang['heart_care'] ?></p>
-            </div>
+    <?php if ($departments->num_rows === 0): ?>
+        <div class="col-12">
+            <div class="alert alert-info"><?= e(t('no_departments')) ?></div>
         </div>
-    </div>
+    <?php endif; ?>
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card h-100 border-primary card-hover">
-            <div class="card-body">
-                <h5 class="card-title text-primary">
-                    <?= $language === 'ar' ? 'الطب العام' : 'General Medicine' ?>
-                </h5>
-                <p class="card-text"><?= $lang['general_care'] ?></p>
+    <!-- One card per department in the database -->
+    <?php while ($dept = $departments->fetch_assoc()): ?>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card h-100 border-primary card-hover">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><?= e($dept['name']) ?></h5>
+                    <p class="card-text"><?= e($dept['description']) ?></p>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="col-sm-6 col-lg-3">
-        <div class="card h-100 border-primary card-hover">
-            <div class="card-body">
-                <h5 class="card-title text-primary">
-                    <?= $language === 'ar' ? 'جراحة العظام' : 'Orthopedics' ?>
-                </h5>
-                <p class="card-text"><?= $lang['bone_care'] ?></p>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-sm-6 col-lg-3">
-        <div class="card h-100 border-primary card-hover">
-            <div class="card-body">
-                <h5 class="card-title text-primary">
-                    <?= $language === 'ar' ? 'طب الأطفال' : 'Pediatrics' ?>
-                </h5>
-                <p class="card-text"><?= $lang['children_care'] ?></p>
-            </div>
-        </div>
-    </div>
+    <?php endwhile; ?>
 
 </div>
 
